@@ -24,6 +24,31 @@ important or critical right away.
 
 ---
 
+## 2026-11-28
+
+The weekly build of 2026-11-22 brought fixes rated important and higher, in the JRE as well as in Tomcat. Since then
+every tag holds Tomcat 11.0.29, 10.1.62 or 9.0.124.
+
+### Security
+
+- **JRE 25.0.5.1, 21.0.13.1 and 17.0.21.1** fix CVE-2026-114938, rated 8.1: a heap overflow in the Base64 decoder of
+the HotSpot JVM, reachable on x86-64 CPUs with AVX-512 VBMI. Java 11 is not affected.
+- **Tomcat 11.0.29, 10.1.62 and 9.0.124** fix four issues rated important: CVE-2026-116600 (memory leak with the OWB
+integration), CVE-2026-116830 (HTTP/2 checks the frame type before the size), CVE-2026-118028 (RewriteValve
+`[F]`, `[G]` and `[R]` matches do not stop processing) and CVE-2026-121649 (ExpiresFilter removes an existing
+`Cache-Control: private`).
+- **These Tomcat versions are affected by CVE-2026-133325, rated critical:** a cluster that uses TLS-PSK with TLS 1.3
+does not validate its peer. Tomcat 11.0.30, 10.1.63 and 9.0.125 fix it and reach the images with the first weekly
+build after the official images ship them. Until then, cluster TLS-PSK belongs on TLS 1.2, as the Tomcat security
+team advises.
+
+### Changed
+
+- **The versions in the images** after the weekly build of 2026-11-22: Tomcat 11.0.29, 10.1.62 and 9.0.124; JRE
+25.0.5.1, 21.0.13.1, 17.0.21.1 and 11.0.33, as the official images ship them.
+
+---
+
 ## 2026-11-19
 
 ### Security
