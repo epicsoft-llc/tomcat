@@ -2,6 +2,15 @@ stages:
   - test
   - build
   - release
+  - check
+
+#### Warns about updates and known vulnerabilities in the published images: DEP:image and SEC:image
+include:
+  - project: epicsoft-networks/ci
+    ref: main
+    file: templates/image-check.yml
+    inputs:
+      images: "$CI_REGISTRY_IMAGE:latest $CI_REGISTRY_IMAGE:10-jre21 $CI_REGISTRY_IMAGE:9-jre21 $CI_REGISTRY_IMAGE:9.0-jre11"
 
 image: docker:dind
 

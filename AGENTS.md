@@ -174,6 +174,7 @@ critical gets its entry right away.
 | `tomcatLatest`, `tomcat<tag>` | branch `main` (push, weekly schedule) | read the versions of the official image, build, test (`version.sh` and one `APP_` check), push to both registries |
 | `uploadReadme` | branch `main` (push, weekly schedule) | README as Docker Hub description, at most 25,000 bytes |
 | `github-release` | tag `YYYY-MM-DD` | the GitHub release from the changelog entry of that date |
+| `DEP:image`, `SEC:image` | default branch | warn about updates and known vulnerabilities in the published images, see [image-check](https://gitlab.com/epicsoft-networks/ci/-/blob/main/image-check/README.md) |
 
 CI variables: `DOCKER_HUB_USER` (protected), `DOCKER_HUB_TOKEN` and `GITHUB_TOKEN` (masked,
 protected). The tokens go in over stdin and through the environment, never onto a command line,
