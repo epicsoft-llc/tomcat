@@ -24,6 +24,28 @@ important or critical right away.
 
 ---
 
+## 2026-12-25
+
+The images hold Tomcat 11.0.30, 10.1.63 and 9.0.125 in every tag, which close the critical cluster issue the entry of
+2026-11-28 left open and nine issues rated important.
+
+### Security
+
+- **Tomcat 11.0.30, 10.1.63 and 9.0.125** fix CVE-2026-133325, rated critical: a cluster that uses TLS-PSK with TLS 1.3
+did not validate its peer. Cluster TLS-PSK no longer has to stay on TLS 1.2.
+- **Nine issues rated important** in the same versions: CVE-2026-136989 (HTTP/2 stream closed during async processing
+can mix up requests and responses), CVE-2026-135281 (AJP response mix-up), CVE-2026-135329 (AJP request smuggling),
+CVE-2026-140028 (TLS-mode cluster accepts unauthenticated channel messages over UDP), CVE-2026-137115
+(`AsyncContext.dispatch()` connection leak), and four that can exhaust connections or memory: CVE-2026-132614,
+CVE-2026-133868 and CVE-2026-137918 (HTTP/2) and CVE-2026-135103 (h2c connection preface).
+
+### Changed
+
+- **The versions in the images** after the weekly build of 2026-12-13: Tomcat 11.0.30, 10.1.63 and 9.0.125; JRE
+25.0.5.1, 21.0.13.1, 17.0.21.1 and 11.0.33.1, as the official images ship them.
+
+---
+
 ## 2026-11-28
 
 The weekly build of 2026-11-22 brought fixes rated important and higher, in the JRE as well as in Tomcat. Since then
